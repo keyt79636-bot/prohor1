@@ -1,0 +1,15 @@
+node_modules/
+firebase-functions/node_modules/
+.firebase/
+.vercel/
+.wrangler/
+.netlify/
+firebase-debug.log
+firebase-debug.*.log
+.firebaserc
+.dev.vars
+.env
+.env.local
+data-posts.json
+.DS_Store
+Thumbs.db

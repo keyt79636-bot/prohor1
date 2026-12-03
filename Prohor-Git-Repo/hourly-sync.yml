@@ -1,0 +1,36 @@
+name: Hourly Kolkata News & Markets Sync
+
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Refresh Kolkata news & market snapshot
+        run: npm run build
+
+      - name: Commit updated snapshot if changed
+        run: |
+          git config user.name "prohor-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add public/data/news-feed.json public/data/news-feed.js
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: hourly Kolkata news & live market snapshot"
+            git push
+          else
+            echo "No changes to commit."
+          fi

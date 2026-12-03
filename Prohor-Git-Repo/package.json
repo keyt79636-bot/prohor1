@@ -1,0 +1,14 @@
+{
+  "name": "prohor-news-portal",
+  "version": "2.0.0",
+  "description": "প্রহর (Prohor) – Hourly-updating Kolkata & Bengali News Portal Backend",
+  "main": "Backend/server.js",
+  "scripts": {
+    "start": "node Backend/server.js",
+    "build": "node -e \"console.log('[Prohor] Backend ready')\""
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}
